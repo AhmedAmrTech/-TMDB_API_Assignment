@@ -1,0 +1,879 @@
+{
+  "info": {
+    "_postman_id": "3000eea8-586f-4825-a4b1-f8e50fa8e928",
+    "name": "T M D B",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52193726",
+    "_collection_link": "https://go.postman.co/collection/52193726-3000eea8-586f-4825-a4b1-f8e50fa8e928?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_Url}}/movie/550",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "movie",
+            "550"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movies by keywords",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response contains results array\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"results\");\r",
+              "    pm.expect(json.results).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"total_results is greater than 0\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.total_results).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Each result has id, title, release_date, overview\", function () {\r",
+              "    const results = pm.response.json().results;\r",
+              "    results.forEach(function (movie) {\r",
+              "        pm.expect(movie).to.have.property(\"id\");\r",
+              "        pm.expect(movie).to.have.property(\"title\");\r",
+              "        pm.expect(movie).to.have.property(\"release_date\");\r",
+              "        pm.expect(movie).to.have.property(\"overview\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"At least one result title contains 'obsession'\", function () {\r",
+              "    const results = pm.response.json().results;\r",
+              "    const found = results.some(m => m.title.toLowerCase().includes(\"obsession\"));\r",
+              "    pm.expect(found).to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_Url}}/search/movie?query=Obsession",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "search",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "Obsession"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search TV Shows by Name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Results array is not empty\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.results).to.be.an(\"array\").that.is.not.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each result has id, name, first_air_date, overview\", function () {\r",
+              "    const results = pm.response.json().results;\r",
+              "    results.forEach(function (show) {\r",
+              "        pm.expect(show).to.have.property(\"id\");\r",
+              "        pm.expect(show).to.have.property(\"name\");\r",
+              "        pm.expect(show).to.have.property(\"first_air_date\");\r",
+              "        pm.expect(show).to.have.property(\"overview\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_Url}}/search/tv?query=FROM&include_adult=false&language=en-US&page=1",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "search",
+            "tv"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "FROM"
+            },
+            {
+              "key": "include_adult",
+              "value": "false"
+            },
+            {
+              "key": "language",
+              "value": "en-US"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get A Movie By Id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Required fields exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"title\");\r",
+              "    pm.expect(json).to.have.property(\"overview\");\r",
+              "    pm.expect(json).to.have.property(\"release_date\");\r",
+              "    pm.expect(json).to.have.property(\"runtime\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"genres[] is not empty\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.genres).to.be.an(\"array\").that.is.not.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"production_companies[] is present\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"production_companies\");\r",
+              "    pm.expect(json.production_companies).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"budget and revenue fields exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"budget\");\r",
+              "    pm.expect(json).to.have.property(\"revenue\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_Url}}/movie/550?language=en-US",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "movie",
+            "550"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/movie/2734?language=en-US' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get A Movie Credits",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"cast[] and crew[] arrays exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"cast\");\r",
+              "    pm.expect(json).to.have.property(\"crew\");\r",
+              "    pm.expect(json.cast).to.be.an(\"array\");\r",
+              "    pm.expect(json.crew).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"cast list is not empty\", function () {\r",
+              "    pm.expect(pm.response.json().cast).to.not.be.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each cast member has id, name, character, order\", function () {\r",
+              "    const cast = pm.response.json().cast;\r",
+              "    cast.forEach(function (member) {\r",
+              "        pm.expect(member).to.have.property(\"id\");\r",
+              "        pm.expect(member).to.have.property(\"name\");\r",
+              "        pm.expect(member).to.have.property(\"character\");\r",
+              "        pm.expect(member).to.have.property(\"order\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each crew member has id, name, job, department\", function () {\r",
+              "    const crew = pm.response.json().crew;\r",
+              "    crew.forEach(function (member) {\r",
+              "        pm.expect(member).to.have.property(\"id\");\r",
+              "        pm.expect(member).to.have.property(\"name\");\r",
+              "        pm.expect(member).to.have.property(\"job\");\r",
+              "        pm.expect(member).to.have.property(\"department\");\r",
+              "    });\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_Url}}/movie/550/credits?language=en-US",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "movie",
+            "550",
+            "credits"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/movie/1339713/credits?language=en-US' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Popular Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Results has 20 items\", function () {\r",
+              "    pm.expect(pm.response.json().results).to.have.lengthOf(20);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Pagination fields exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"page\");\r",
+              "    pm.expect(json).to.have.property(\"total_pages\");\r",
+              "    pm.expect(json).to.have.property(\"total_results\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each movie has id, title, vote_average, popularity\", function () {\r",
+              "    pm.response.json().results.forEach(function (movie) {\r",
+              "        pm.expect(movie).to.have.property(\"id\");\r",
+              "        pm.expect(movie).to.have.property(\"title\");\r",
+              "        pm.expect(movie).to.have.property(\"vote_average\");\r",
+              "        pm.expect(movie).to.have.property(\"popularity\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Results sorted by popularity descending\", function () {\r",
+              "    const results = pm.response.json().results;\r",
+              "    \r",
+              "\r",
+              "    const first = results[0].popularity;\r",
+              "    const last = results[results.length - 1].popularity;\r",
+              "    pm.expect(first).to.be.above(last);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_Url}}/movie/popular?language=en-US&page=2",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            },
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/movie/popular?language=en-US&page=1' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get TV Show By Id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Required fields exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"name\");\r",
+              "    pm.expect(json).to.have.property(\"overview\");\r",
+              "    pm.expect(json).to.have.property(\"first_air_date\");\r",
+              "    pm.expect(json).to.have.property(\"number_of_seasons\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"genres[] is not empty\", function () {\r",
+              "    pm.expect(pm.response.json().genres).to.be.an(\"array\").that.is.not.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"episode_run_time[], networks[], created_by[] exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"episode_run_time\");\r",
+              "    pm.expect(json).to.have.property(\"networks\");\r",
+              "    pm.expect(json).to.have.property(\"created_by\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_Url}}/tv/124364",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "tv",
+            "124364"
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/tv/124364?language=en-US' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": ": Get Movie Genres List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"genres[] array exists and is not empty\", function () {\r",
+              "    const genres = pm.response.json().genres;\r",
+              "    pm.expect(genres).to.be.an(\"array\").that.is.not.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each genre has id and name\", function () {\r",
+              "    pm.response.json().genres.forEach(function (genre) {\r",
+              "        pm.expect(genre).to.have.property(\"id\");\r",
+              "        pm.expect(genre).to.have.property(\"name\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Action, Comedy, Drama genres exist\", function () {\r",
+              "    const names = pm.response.json().genres.map(g => g.name);\r",
+              "    pm.expect(names).to.include(\"Action\");\r",
+              "    pm.expect(names).to.include(\"Comedy\");\r",
+              "    pm.expect(names).to.include(\"Drama\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_Url}}/genre/movie/list?language=en",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "genre",
+            "movie",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/genre/movie/list?language=en' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": " Discover Movies by Genre",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"results[] exists\", function () {\r",
+              "    pm.expect(pm.response.json().results).to.be.an(\"array\").that.is.not.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each movie has id, title, genre_ids[], vote_average\", function () {\r",
+              "    pm.response.json().results.forEach(function (movie) {\r",
+              "        pm.expect(movie).to.have.property(\"id\");\r",
+              "        pm.expect(movie).to.have.property(\"title\");\r",
+              "        pm.expect(movie).to.have.property(\"genre_ids\");\r",
+              "        pm.expect(movie).to.have.property(\"vote_average\");\r",
+              "        pm.expect(movie.genre_ids).to.be.an(\"array\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Pagination fields exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"page\");\r",
+              "    pm.expect(json).to.have.property(\"total_pages\");\r",
+              "    pm.expect(json).to.have.property(\"total_results\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"genre_id appears in each result's genre_ids\", function () {\r",
+              "    const genreId = parseInt(pm.environment.get(\"genre_id\"));\r",
+              "    pm.response.json().results.forEach(function (movie) {\r",
+              "        pm.expect(movie.genre_ids).to.include(genreId);\r",
+              "    });\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_Url}}/discover/movie?with_genres={{genre_id}}&sort_by=popularity.desc",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "discover",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "with_genres",
+              "value": "{{genre_id}}"
+            },
+            {
+              "key": "sort_by",
+              "value": "popularity.desc"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n     --url 'https://api.themoviedb.org/3/discover/movie?certification=10752&include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc' \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Now Playing Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"results[] and dates{} exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"results\");\r",
+              "    pm.expect(json).to.have.property(\"dates\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"dates has maximum and minimum\", function () {\r",
+              "    const dates = pm.response.json().dates;\r",
+              "    pm.expect(dates).to.have.property(\"maximum\");\r",
+              "    pm.expect(dates).to.have.property(\"minimum\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each movie has id, title, release_date, vote_count\", function () {\r",
+              "    pm.response.json().results.forEach(function (movie) {\r",
+              "        pm.expect(movie).to.have.property(\"id\");\r",
+              "        pm.expect(movie).to.have.property(\"title\");\r",
+              "        pm.expect(movie).to.have.property(\"release_date\");\r",
+              "        pm.expect(movie).to.have.property(\"vote_count\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"dates{} includes maximum and minimum date range\", function () {\r",
+              "    const dates = pm.response.json().dates;\r",
+              "    pm.expect(dates).to.have.property(\"maximum\");\r",
+              "    pm.expect(dates).to.have.property(\"minimum\");\r",
+              "    pm.expect(dates.maximum).to.be.a(\"string\");\r",
+              "    pm.expect(dates.minimum).to.be.a(\"string\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_Url}}/movie/now_playing?language=en-US&page=1",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "movie",
+            "now_playing"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get A Person Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Required fields exist\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json).to.have.property(\"name\");\r",
+              "    pm.expect(json).to.have.property(\"biography\");\r",
+              "    pm.expect(json).to.have.property(\"birthday\");\r",
+              "    pm.expect(json).to.have.property(\"place_of_birth\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"known_for_department exists\", function () {\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"known_for_department\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"popularity is a number\", function () {\r",
+              "    pm.expect(pm.response.json().popularity).to.be.a(\"number\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"also_known_as[] array exists\", function () {\r",
+              "    pm.expect(pm.response.json().also_known_as).to.be.an(\"array\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_Url}}/person/1561370",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "person",
+            "1561370"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Movie To Watchlist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status is 201 or 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"success is true\", function () {\r",
+              "    pm.expect(pm.response.json().success).to.be.true;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"status_message confirms item was added or already exists\", function () {\r",
+              "    const msg = pm.response.json().status_message;\r",
+              "    pm.expect(msg).to.be.a(\"string\").that.is.not.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw"
+          },
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"media_type\": \"movie\",\r\n  \"media_id\": 550,\r\n  \"watchlist\": true\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_Url}}/account/23264438/watchlist",
+          "host": [
+            "{{Base_Url}}"
+          ],
+          "path": [
+            "account",
+            "23264438",
+            "watchlist"
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\r\n     --url https://api.themoviedb.org/3/account/23264438/watchlist \\\r\n     --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZGJhYTAyMjhjM2VjYjEwMGQ5OGFhOTBiYjM0MTBhMiIsIm5iZiI6MTc4MDkxNDU5NC42NDgsInN1YiI6IjZhMjY5OWEyZWY5ZTI1YWVkNWU2YjA5ZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.INaqZaTgcMpZDxHTY3aUS2Mm8aaTrzHsqApT7Kg2kRw' \\\r\n     --header 'accept: application/json' \\\r\n     --header 'content-type: application/json' \\\r\n     --data '\r\n{\r\n  \"media_type\": \"movie\",\r\n  \"media_id\": 550,\r\n  \"watchlist\": true\r\n}\r\n'"
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearer_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "\r",
+          "pm.test(\"Response time is less than 200ms\", function () {\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+          "});"
+        ]
+      }
+    }
+  ]
+}
